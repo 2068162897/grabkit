@@ -5,74 +5,136 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>GrabKit · 多站点工具</title>
 <meta name="description" content="萌玩ACG / 搜书吧 / 尚香书院 多站点用户脚本。头像悬浮球菜单，按站点自动显示可用功能。">
+<meta name="theme-color" content="#070a12">
 <style>
-:root{--bg:#070a12;--bg2:#0d1220;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.08);
-  --txt:#e7eefb;--dim:#8b99b4;--accent:#7c83ff;--cy:#22d3ee;--ok:#3ddc97;--warn:#ffc857}
-*{box-sizing:border-box}
+:root{
+  --bg:#070a12;--bg2:#0d1220;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);
+  --txt:#e7eefb;--dim:#8b99b4;--accent:#7c83ff;--cy:#22d3ee;--ok:#3ddc97;--warn:#ffc857;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
-body{background:
-    radial-gradient(900px 520px at 78% -8%,#1b2440 0%,transparent 62%),
-    radial-gradient(760px 460px at 12% 108%,#12233a 0%,transparent 60%),
+body{
+  background:
+    radial-gradient(900px 560px at 80% -10%,#1b2440 0%,transparent 62%),
+    radial-gradient(760px 480px at 10% 108%,#12233a 0%,transparent 60%),
     linear-gradient(165deg,var(--bg),var(--bg2) 55%,#060911);
-  color:var(--txt);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-  -webkit-font-smoothing:antialiased}
-.wrap{max-width:900px;margin:0 auto;padding:64px 22px 80px}
-.hero{text-align:center;margin-bottom:52px}
-.mark{width:68px;height:68px;margin:0 auto 22px;border-radius:20px;display:grid;place-items:center;
-  background:linear-gradient(140deg,rgba(124,131,255,.28),rgba(34,211,238,.12));
-  border:1px solid rgba(124,131,255,.36);box-shadow:0 18px 50px -22px rgba(124,131,255,.95);font-size:30px}
-h1{font-size:clamp(26px,4.4vw,38px);margin:0 0 14px;letter-spacing:-.4px;font-weight:680;line-height:1.25}
-h1 em{font-style:normal;background:linear-gradient(100deg,#9aa0ff,#5ce1e6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--dim);font-size:15px;max-width:580px;margin:0 auto 28px}
-.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
-.chip{font:12px/1 ui-monospace,Consolas,monospace;padding:7px 12px;border-radius:999px;
-  background:rgba(255,255,255,.05);border:1px solid var(--line);color:#a9b6cf}
+  color:var(--txt);
+  font:15px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:56px 20px 72px}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;margin-bottom:44px}
+.mark{width:72px;height:72px;margin:0 auto 22px;border-radius:22px;display:grid;place-items:center;
+  font-size:32px;background:linear-gradient(140deg,rgba(124,131,255,.30),rgba(34,211,238,.12));
+  border:1px solid rgba(124,131,255,.38);
+  box-shadow:0 20px 54px -24px rgba(124,131,255,.95),0 1px 0 rgba(255,255,255,.14) inset}
+h1{font-size:clamp(27px,5vw,40px);margin:0 0 14px;letter-spacing:-.5px;font-weight:680;line-height:1.22}
+h1 em{font-style:normal;background:linear-gradient(100deg,#9aa0ff,#5ce1e6);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);font-size:15px;max-width:560px;margin:0 auto 26px;line-height:1.75}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.chip{font:12px/1 ui-monospace,Consolas,monospace;padding:8px 13px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);color:#a9b6cf;white-space:nowrap}
 .chip b{color:var(--ok);font-weight:600}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 30px;border-radius:14px;font-size:15.5px;
-  font-weight:650;text-decoration:none;transition:transform .16s cubic-bezier(.2,.9,.2,1),box-shadow .22s}
+.chip.ver{background:rgba(124,131,255,.13);border-color:rgba(124,131,255,.36);color:#c8cfff}
+.chip.ver b{color:#e0e5ff}
+
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:15px 30px;border-radius:15px;font-size:15.5px;font-weight:660;text-decoration:none;
+  transition:transform .16s cubic-bezier(.2,.9,.2,1),box-shadow .22s,filter .16s;border:0;cursor:pointer}
 .btn-primary{color:#080c15;background:linear-gradient(135deg,#9aa0ff,#5ce1e6);
-  box-shadow:0 16px 40px -16px rgba(124,131,255,.95),0 1px 0 rgba(255,255,255,.4) inset}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 50px -18px rgba(124,131,255,1)}
-.btn-ghost{color:#c2cbe0;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-left:10px}
+  box-shadow:0 18px 44px -18px rgba(124,131,255,.95),0 1px 0 rgba(255,255,255,.42) inset}
+.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.05);
+  box-shadow:0 24px 54px -20px rgba(124,131,255,1)}
+.btn-ghost{color:#c2cbe0;background:rgba(255,255,255,.05);border:1px solid var(--line)}
 .btn-ghost:hover{transform:translateY(-2px);background:rgba(255,255,255,.09);color:#fff}
 .hint{margin-top:16px;font-size:13px;color:var(--dim)}
 .hint b{color:var(--warn)}
+
+/* ---------- 通用 ---------- */
 section{margin:52px 0}
-h2{font-size:19px;font-weight:650;margin:0 0 6px;letter-spacing:-.2px}
+h2{font-size:19px;font-weight:660;margin:0 0 6px;letter-spacing:-.2px;display:flex;align-items:center;gap:9px}
+h2 .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
 .sec-sub{color:var(--dim);font-size:13.5px;margin:0 0 20px}
-.site{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-radius:14px;
-  border:1px solid var(--line);background:rgba(255,255,255,.028);margin-bottom:10px}
-.site .ic{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:18px;
-  background:rgba(124,131,255,.14);border:1px solid rgba(124,131,255,.28)}
+
+/* ---------- 站点卡 ---------- */
+.site{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-radius:15px;
+  border:1px solid var(--line);background:rgba(255,255,255,.028);margin-bottom:10px;
+  transition:border-color .2s,background .2s,transform .16s}
+.site:hover{border-color:rgba(124,131,255,.34);background:rgba(124,131,255,.055);transform:translateX(2px)}
+.site .ic{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;
+  background:rgba(124,131,255,.15);border:1px solid rgba(124,131,255,.3)}
+.site .tx{flex:1;min-width:0}
 .site b{display:block;font-size:14.5px;margin-bottom:3px}
-.site span{color:var(--dim);font-size:13px}
-.site .tag{margin-left:auto;flex:0 0 auto;font-size:10.5px;padding:4px 9px;border-radius:999px;
-  background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.3);color:var(--ok)}
-details{border:1px solid var(--line);border-radius:13px;padding:15px 18px;margin-bottom:10px;background:rgba(255,255,255,.025)}
-details[open]{border-color:rgba(124,131,255,.34)}
-summary{cursor:pointer;font-weight:600;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;gap:14px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:'+';color:var(--accent);font-weight:400;font-size:19px;line-height:1}
-details[open] summary::after{content:'−'}
-details p{margin:12px 0 0;color:var(--dim);font-size:13.5px;line-height:1.75}
-details code{background:rgba(124,131,255,.13);color:#c8cfff;padding:1px 6px;border-radius:5px;font:12.5px ui-monospace,Consolas,monospace}
-.warnbox{padding:14px 16px;border-radius:12px;margin-bottom:10px;font-size:13px;line-height:1.75;font-weight:600}
-.warnbox.y{background:rgba(255,200,87,.10);border:1px solid rgba(255,200,87,.35);color:#ffd77a}
-.warnbox.r{background:rgba(255,110,110,.10);border:1px solid rgba(255,110,110,.35);color:#ffb3b3}
-.log{border-left:2px solid rgba(124,131,255,.3);padding-left:20px;margin-left:6px}
-.log .v{position:relative;margin-bottom:20px}
-.log .v::before{content:'';position:absolute;left:-26px;top:6px;width:10px;height:10px;border-radius:50%;
+.site span{color:var(--dim);font-size:13px;line-height:1.6}
+.site .tag{flex:0 0 auto;font-size:10.5px;padding:4px 9px;border-radius:999px;align-self:center;
+  background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.32);color:var(--ok);white-space:nowrap}
+
+/* ---------- 更新日志 ---------- */
+.log{border-left:2px solid rgba(124,131,255,.26);padding-left:22px;margin-left:8px}
+.item{position:relative;margin-bottom:22px}
+.item:last-child{margin-bottom:0}
+.item::before{content:'';position:absolute;left:-28px;top:7px;width:10px;height:10px;border-radius:50%;
   background:var(--accent);box-shadow:0 0 14px var(--accent)}
-.log .t{font:12.5px/1 ui-monospace,monospace;color:var(--accent);margin-bottom:5px}
-.log ul{margin:0;padding-left:18px;color:var(--dim);font-size:13.5px}
-footer{text-align:center;color:#4e5a72;font-size:12.5px;margin-top:64px;padding-top:26px;border-top:1px solid var(--line)}
-footer a{color:#6b7a99;text-decoration:none}
+.item.new::before{background:var(--ok);box-shadow:0 0 14px var(--ok)}
+.item .hd{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:7px}
+.item .v{font:600 13px/1 ui-monospace,Consolas,monospace;color:#c8cfff;
+  background:rgba(124,131,255,.14);padding:5px 10px;border-radius:7px}
+.item .d{font-size:12px;color:#66718c;font-family:ui-monospace,Consolas,monospace}
+.item .badge{font-size:10px;padding:3px 8px;border-radius:999px;
+  background:rgba(61,220,151,.14);border:1px solid rgba(61,220,151,.34);color:var(--ok)}
+.item ul{margin:0;padding-left:17px;color:var(--dim);font-size:13.5px;line-height:1.85}
+.item ul li{margin-bottom:2px}
+.empty{color:var(--dim);font-size:13.5px;padding:16px 0}
+
+/* ---------- FAQ ---------- */
+details{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;
+  background:rgba(255,255,255,.024);transition:border-color .2s,background .2s}
+details[open]{border-color:rgba(124,131,255,.32);background:rgba(124,131,255,.04)}
+summary{cursor:pointer;font-weight:600;font-size:14.5px;list-style:none;
+  display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--accent);font-weight:400;font-size:20px;line-height:1;
+  flex:0 0 auto;transition:transform .2s}
+details[open] summary::after{content:'−'}
+details p{margin:13px 0 0;color:var(--dim);font-size:13.5px;line-height:1.82}
+details strong{color:#c8d2e6}
+code{background:rgba(124,131,255,.14);color:#c8cfff;padding:2px 7px;border-radius:5px;
+  font:12.5px ui-monospace,Consolas,monospace;word-break:break-all}
+
+/* ---------- 免责 ---------- */
+.warnbox{padding:15px 17px;border-radius:13px;margin-bottom:11px;font-size:13.2px;line-height:1.8;font-weight:600}
+.warnbox.y{background:rgba(255,200,87,.10);border:1px solid rgba(255,200,87,.34);color:#ffd77a}
+.warnbox.r{background:rgba(255,110,110,.10);border:1px solid rgba(255,110,110,.34);color:#ffb3b3}
+.legal{color:var(--dim);font-size:13px;margin-top:14px;line-height:1.85}
+
+/* ---------- Footer ---------- */
+footer{text-align:center;color:#4e5a72;font-size:12.5px;margin-top:60px;padding-top:26px;
+  border-top:1px solid var(--line);line-height:2}
+footer a{color:#6b7a99;text-decoration:none;transition:color .16s}
 footer a:hover{color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,14px);opacity:0;
+  padding:11px 20px;border-radius:11px;font-size:13.5px;font-weight:600;
+  background:rgba(20,60,45,.97);border:1px solid rgba(61,220,151,.5);color:#eafff5;
+  box-shadow:0 18px 46px -18px #000;pointer-events:none;transition:.24s;z-index:99}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:520px){
+  .wrap{padding:38px 16px 60px}
+  .mark{width:60px;height:60px;font-size:27px;border-radius:18px}
+  .btn{padding:14px 22px;font-size:14.5px;width:100%}
+  .cta{flex-direction:column}
+  .site{padding:14px}
+  .site .tag{display:none}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 
+  <!-- ========== Hero ========== -->
   <div class="hero">
     <div class="mark">🧰</div>
     <h1>GrabKit · <em>多站点工具</em></h1>
@@ -82,61 +144,78 @@ footer a:hover{color:var(--accent)}
     </p>
 
     <div class="chips">
-      <span class="chip">版本 <b>5.4.0</b></span>
-      <span class="chip">单文件</span>
-      <span class="chip">不上传数据</span>
-      <span class="chip">MIT</span>
+      <span class="chip ver">当前版本 <b id="ver">…</b></span>
+      <span class="chip" id="updated">更新于 …</span>
+      <span class="chip">单文件 · 不收集数据</span>
     </div>
 
-    <a class="btn btn-primary" href="GrabKit.user.js">⬇ 安装</a>
-    <a class="btn btn-ghost" href="https://www.tampermonkey.net/" target="_blank" rel="noopener">先装油猴</a>
-    <p class="hint">点击后 Tampermonkey 会弹出安装确认。<b>如果看到一堆代码</b>，说明还没装油猴扩展。</p>
+    <div class="cta">
+      <a class="btn btn-primary" id="install" href="GrabKit.user.js">⬇ 立即安装</a>
+      <button class="btn btn-ghost" id="copyBtn">🔗 复制安装链接</button>
+    </div>
+    <p class="hint">点击安装后 Tampermonkey 会弹出确认框。<b>如果看到一堆代码</b>，说明还没装油猴。</p>
   </div>
 
+  <!-- ========== 支持的站点 ========== -->
   <section>
-    <h2>支持的站点</h2>
-    <p class="sec-sub">其他网站不显示按钮，不干扰浏览。</p>
+    <h2><span class="dot"></span>支持的站点</h2>
+    <p class="sec-sub">其他网站不显示按钮，不干扰正常浏览。</p>
 
     <div class="site">
       <div class="ic">🎬</div>
-      <div>
+      <div class="tx">
         <b>萌玩ACG</b>
         <span>会员资源一键解析直链，跳过中转页</span>
       </div>
-      <span class="tag">自动</span>
+      <span class="tag">自动识别</span>
     </div>
 
     <div class="site">
       <div class="ic">📖</div>
-      <div>
+      <div class="tx">
         <b>搜书吧 / 任意 Discuz</b>
         <span>页面上的附件一键转直链，支持批量</span>
       </div>
-      <span class="tag">自动</span>
+      <span class="tag">自动识别</span>
     </div>
 
     <div class="site">
       <div class="ic">🏮</div>
-      <div>
+      <div class="tx">
         <b>尚香书院</b>
         <span>每日签到 + 推广注册，一天最多约 70 金币</span>
       </div>
-      <span class="tag">自动</span>
+      <span class="tag">自动识别</span>
     </div>
   </section>
 
+  <!-- ========== 更新日志 ========== -->
   <section>
-    <h2>常见问题</h2>
+    <h2><span class="dot"></span>更新日志</h2>
+    <p class="sec-sub">每次发布自动同步到这里。</p>
+    <div class="log" id="changelog">
+      <div class="empty">正在读取版本信息…</div>
+    </div>
+  </section>
+
+  <!-- ========== 常见问题 ========== -->
+  <section>
+    <h2><span class="dot"></span>常见问题</h2>
     <p class="sec-sub">装之前先看这几条。</p>
 
     <details open>
-      <summary>点安装后显示的是一堆代码怎么办？</summary>
-      <p>说明没装油猴扩展。先点上面的「先装油猴」，装好再回来点安装。</p>
+      <summary>点安装后显示一堆代码，装不上</summary>
+      <p>说明没装油猴扩展。先点页面顶部的「先装油猴」，装好再回来点安装。</p>
     </details>
 
     <details>
-      <summary>头像球不出现 / 不显示对应功能</summary>
-      <p>按 <code>Alt + Shift + D</code> 手动唤出。如果还是没反应，检查油猴面板里脚本是不是被禁用了。</p>
+      <summary>提示「请更新后使用」但不给关闭</summary>
+      <p>这是<b>强制更新</b>机制：只要有新版本，旧版就不允许继续使用。点「立即更新」会自动覆盖安装，你的偏好设置不会丢。</p>
+    </details>
+
+    <details>
+      <summary>头像球不出现</summary>
+      <p>按 <code>Alt + Shift + D</code> 手动唤出。如果还是没反应，去油猴面板检查脚本是否被禁用。</p>
     </details>
 
     <details>
@@ -145,13 +224,13 @@ footer a:hover{color:var(--accent)}
     </details>
 
     <details>
-      <summary>怎么知道金币真的到账了</summary>
-      <p>跑完注册后，用你的账号打开 <code>home.php?mod=spacecp&amp;ac=credit&amp;op=log</code>，看有没有「注册推广 金钱+8 贡献+5」的记录。有就是到账了。</p>
+      <summary>怎么确认金币真的到账了</summary>
+      <p>跑完注册后，用你的账号打开 <code>home.php?mod=spacecp&amp;ac=credit&amp;op=log</code>，看有没有「注册推广 金钱+8 贡献+5」的记录。</p>
     </details>
 
     <details>
       <summary>为什么每天只能拿一次推广奖励</summary>
-      <p>站点按 IP 去重——同一个 IP 永久只算一次推广。想多跑几轮，每轮之间换一次 IP（手机开关飞行模式最方便）。</p>
+      <p>站点按 IP 去重 —— 同一个 IP 永久只算一次推广。想多跑几轮，每轮之间换一次 IP（手机开关飞行模式最方便）。</p>
     </details>
 
     <details>
@@ -160,64 +239,160 @@ footer a:hover{color:var(--accent)}
     </details>
   </section>
 
+  <!-- ========== 免责说明 ========== -->
   <section>
-    <h2>免责说明</h2>
+    <h2><span class="dot"></span>免责说明</h2>
     <p class="sec-sub">使用前请完整阅读。</p>
     <div class="warnbox y">⚠ 本脚本仅供技术测试与学习交流使用，禁止用于任何商业用途或非法目的。</div>
     <div class="warnbox r">⚠ 如本脚本或相关测试内容侵犯了任何一方的合法权益、违反了相关规定，请立即提出 Issue，我们会在收到通知后第一时间删除并停止使用。</div>
-    <p style="color:var(--dim);font-size:13px;margin-top:12px;line-height:1.8">
+    <p class="legal">
       脚本产生的下载链接来自站点自身公开接口，仅用于验证「权限校验是否到位」这一技术问题。
       下载文件的著作权归原作者与发布方所有，测试完成后请及时删除本地副本。
     </p>
   </section>
 
-  <section>
-    <h2>更新日志</h2>
-    <div class="log">
-      <div class="v">
-        <div class="t">v5.4.0</div>
-        <ul>
-          <li>新增强制更新检查（jsDelivr → GitHub Raw → 自建站，三源兜底）</li>
-          <li>更新弹窗可查看更新内容</li>
-        </ul>
-      </div>
-      <div class="v">
-        <div class="t">v5.3.0</div>
-        <ul>
-          <li>免责说明新增「仅测试使用」「违规即删」两条醒目声明</li>
-          <li>弹窗标题改为「免责说明」</li>
-        </ul>
-      </div>
-      <div class="v">
-        <div class="t">v5.2.0</div>
-        <ul>
-          <li>尚香书院面板新增「没有邮箱？用临时邮箱」入口</li>
-          <li>统计栏改为「今日注册 1/8」「今日预计 +8」</li>
-        </ul>
-      </div>
-      <div class="v">
-        <div class="t">v5.1.0</div>
-        <ul>
-          <li>启动动画改为只播一次</li>
-          <li>菜单精简为三项</li>
-        </ul>
-      </div>
-      <div class="v">
-        <div class="t">v5.0.0</div>
-        <ul>
-          <li>合并尚香书院金币模块（签到 + 推广注册）</li>
-          <li>主号 uid 改为自动识别当前登录账号</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <footer>
-    单文件用户脚本 · 不收集任何数据 · 可自行审计源码<br>
-    <a href="GrabKit.user.js">下载脚本</a> ｜
-    <a href="version.json">版本清单</a> ｜
-    <a href="https://github.com/2068162897/grabkit">GitHub 仓库</a>
+    <div>单文件用户脚本 · 不收集任何数据 · 可自行审计源码</div>
+    <div style="margin-top:8px">
+      <a href="GrabKit.user.js">下载脚本</a> ·
+      <a href="version.json">版本清单</a> ·
+      <a href="changelog.json">更新日志</a> ·
+      <a href="https://github.com/2068162897/grabkit">GitHub</a>
+    </div>
   </footer>
 </div>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const $ = s => document.querySelector(s);
+  const CDN = 'https://cdn.jsdelivr.net/gh/2068162897/grabkit@latest/GrabKit.user.js';
+
+  /* 带缓存穿透的 fetch；失败返回 null */
+  async function jget(url) {
+    try {
+      const r = await fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return null;
+      const txt = await r.text();
+      return JSON.parse(txt.replace(/^[\uFEFF\u200B\s]+/, ''));
+    } catch (e) { return null; }
+  }
+
+  /* 多源取最高版本，和脚本里的策略一致 */
+  function cmp(a, b) {
+    const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
+    for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); }
+    return 0;
+  }
+
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove('on'), 2000);
+  }
+
+  async function loadVersion() {
+    const urls = [
+      'version.json',
+      'https://cdn.jsdelivr.net/gh/2068162897/grabkit@latest/version.json',
+      'https://raw.githubusercontent.com/2068162897/grabkit/main/version.json'
+    ];
+    let best = null;
+    await Promise.all(urls.map(async u => {
+      const j = await jget(u);
+      if (!j || !j.v) return;
+      if (!best || cmp(j.v, best.v) > 0) best = j;
+    }));
+    return best;
+  }
+
+  function renderVersion(info) {
+    if (!info) {
+      $('#ver').textContent = '读取失败';
+      return;
+    }
+    $('#ver').textContent = 'v' + info.v;
+    if (info.date) $('#updated').textContent = '更新于 ' + info.date;
+
+    const a = $('#install');
+    a.href = info.url || CDN;
+    a.setAttribute('data-url', info.url || CDN);
+  }
+
+  async function loadChangelog(currentVer) {
+    let cl = await jget('changelog.json');
+    if (!cl) cl = await jget('https://cdn.jsdelivr.net/gh/2068162897/grabkit@latest/changelog.json');
+
+    const box = $('#changelog');
+    const list = (cl && cl.history) ? cl.history : [];
+
+    if (!list.length) {
+      /* 没有 changelog.json 时退回用 version.json 的 note/notice 拼一条 */
+      const info = await loadVersion();
+      const txt = (info && (info.notice || info.note)) || '';
+      if (!txt) { box.innerHTML = '<div class="empty">暂无更新记录</div>'; return; }
+      const items = txt.split('\n').map(s => s.trim().replace(/^[·•\-*]\s*/, '')).filter(Boolean);
+      box.innerHTML = renderItem({
+        v: (info && info.v) || '',
+        date: (info && info.date) || '',
+        items
+      }, true);
+      return;
+    }
+
+    box.innerHTML = list.map((e, i) => renderItem(e, i === 0)).join('');
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => (
+      { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+    ));
+  }
+
+  function renderItem(e, isNew) {
+    const items = (e.items || []).map(t => '<li>' + esc(t) + '</li>').join('');
+    const sameAsCurrent = false;
+    return '<div class="item' + (isNew ? ' new' : '') + '">' +
+      '<div class="hd">' +
+        '<span class="v">v' + esc(e.v || '?') + '</span>' +
+        (e.date ? '<span class="d">' + esc(e.date) + '</span>' : '') +
+        (isNew ? '<span class="badge">最新</span>' : '') +
+      '</div>' +
+      '<ul>' + items + '</ul>' +
+    '</div>';
+  }
+
+  /* 复制安装链接 */
+  $('#copyBtn').addEventListener('click', async () => {
+    const url = $('#install').getAttribute('data-url') || $('#install').href;
+    try {
+      await navigator.clipboard.writeText(url);
+      toast('安装链接已复制');
+    } catch (e) {
+      /* 剪贴板被拦就退回复选中的输入框方式 */
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); toast('安装链接已复制'); }
+      catch (_) { toast('复制失败，请手动复制'); }
+      ta.remove();
+    }
+  });
+
+  /* 启动 */
+  (async () => {
+    const info = await loadVersion();
+    renderVersion(info);
+    await loadChangelog(info && info.v);
+  })();
+})();
+</script>
 </body>
 </html>

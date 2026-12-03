@@ -1,11 +1,12 @@
 {
-    "v":  "5.8.2",
-    "url":  "https://cdn.jsdelivr.net/gh/2068162897/grabkit@v5.8.2/GrabKit.user.js",
+    "v":  "1.78",
+    "url":  "https://cdn.jsdelivr.net/gh/2068162897/grabkit@v1.78/GrabKit.user.js",
     "page":  "https://2068162897.github.io/grabkit/",
     "note":  "更新内容：\n· 源码混淆保护，防止被二次修改\n· 构建水印，可溯源\n· 更新检查多源取最高版本\n\n点「立即更新」自动覆盖安装，偏好不会丢。",
     "date":  "2026-12-03",
-    "notice":  "你好是江湖",
-    "noticeId":  "20261203-124032",
+    "seq":  101,
+    "notice":  "GrabKit v1.78 正式版\n\n· 版本号重置为 1.78，更简洁\n· 落地页全新改版，版本号和更新日志自动同步\n· 强制更新机制保留\n\n以后直接访问 2068162897.github.io/grabkit 即可安装最新版。",
+    "noticeId":  "v178-release",
     "forceBelow":  "0.0.0",
     "forceAll":  true
 }

@@ -1,0 +1,223 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GrabKit · 多站点工具</title>
+<meta name="description" content="萌玩ACG / 搜书吧 / 尚香书院 多站点用户脚本。头像悬浮球菜单，按站点自动显示可用功能。">
+<style>
+:root{--bg:#070a12;--bg2:#0d1220;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.08);
+  --txt:#e7eefb;--dim:#8b99b4;--accent:#7c83ff;--cy:#22d3ee;--ok:#3ddc97;--warn:#ffc857}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:
+    radial-gradient(900px 520px at 78% -8%,#1b2440 0%,transparent 62%),
+    radial-gradient(760px 460px at 12% 108%,#12233a 0%,transparent 60%),
+    linear-gradient(165deg,var(--bg),var(--bg2) 55%,#060911);
+  color:var(--txt);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:64px 22px 80px}
+.hero{text-align:center;margin-bottom:52px}
+.mark{width:68px;height:68px;margin:0 auto 22px;border-radius:20px;display:grid;place-items:center;
+  background:linear-gradient(140deg,rgba(124,131,255,.28),rgba(34,211,238,.12));
+  border:1px solid rgba(124,131,255,.36);box-shadow:0 18px 50px -22px rgba(124,131,255,.95);font-size:30px}
+h1{font-size:clamp(26px,4.4vw,38px);margin:0 0 14px;letter-spacing:-.4px;font-weight:680;line-height:1.25}
+h1 em{font-style:normal;background:linear-gradient(100deg,#9aa0ff,#5ce1e6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);font-size:15px;max-width:580px;margin:0 auto 28px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.chip{font:12px/1 ui-monospace,Consolas,monospace;padding:7px 12px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);color:#a9b6cf}
+.chip b{color:var(--ok);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 30px;border-radius:14px;font-size:15.5px;
+  font-weight:650;text-decoration:none;transition:transform .16s cubic-bezier(.2,.9,.2,1),box-shadow .22s}
+.btn-primary{color:#080c15;background:linear-gradient(135deg,#9aa0ff,#5ce1e6);
+  box-shadow:0 16px 40px -16px rgba(124,131,255,.95),0 1px 0 rgba(255,255,255,.4) inset}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 50px -18px rgba(124,131,255,1)}
+.btn-ghost{color:#c2cbe0;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-left:10px}
+.btn-ghost:hover{transform:translateY(-2px);background:rgba(255,255,255,.09);color:#fff}
+.hint{margin-top:16px;font-size:13px;color:var(--dim)}
+.hint b{color:var(--warn)}
+section{margin:52px 0}
+h2{font-size:19px;font-weight:650;margin:0 0 6px;letter-spacing:-.2px}
+.sec-sub{color:var(--dim);font-size:13.5px;margin:0 0 20px}
+.site{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-radius:14px;
+  border:1px solid var(--line);background:rgba(255,255,255,.028);margin-bottom:10px}
+.site .ic{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:18px;
+  background:rgba(124,131,255,.14);border:1px solid rgba(124,131,255,.28)}
+.site b{display:block;font-size:14.5px;margin-bottom:3px}
+.site span{color:var(--dim);font-size:13px}
+.site .tag{margin-left:auto;flex:0 0 auto;font-size:10.5px;padding:4px 9px;border-radius:999px;
+  background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.3);color:var(--ok)}
+details{border:1px solid var(--line);border-radius:13px;padding:15px 18px;margin-bottom:10px;background:rgba(255,255,255,.025)}
+details[open]{border-color:rgba(124,131,255,.34)}
+summary{cursor:pointer;font-weight:600;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--accent);font-weight:400;font-size:19px;line-height:1}
+details[open] summary::after{content:'−'}
+details p{margin:12px 0 0;color:var(--dim);font-size:13.5px;line-height:1.75}
+details code{background:rgba(124,131,255,.13);color:#c8cfff;padding:1px 6px;border-radius:5px;font:12.5px ui-monospace,Consolas,monospace}
+.warnbox{padding:14px 16px;border-radius:12px;margin-bottom:10px;font-size:13px;line-height:1.75;font-weight:600}
+.warnbox.y{background:rgba(255,200,87,.10);border:1px solid rgba(255,200,87,.35);color:#ffd77a}
+.warnbox.r{background:rgba(255,110,110,.10);border:1px solid rgba(255,110,110,.35);color:#ffb3b3}
+.log{border-left:2px solid rgba(124,131,255,.3);padding-left:20px;margin-left:6px}
+.log .v{position:relative;margin-bottom:20px}
+.log .v::before{content:'';position:absolute;left:-26px;top:6px;width:10px;height:10px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 14px var(--accent)}
+.log .t{font:12.5px/1 ui-monospace,monospace;color:var(--accent);margin-bottom:5px}
+.log ul{margin:0;padding-left:18px;color:var(--dim);font-size:13.5px}
+footer{text-align:center;color:#4e5a72;font-size:12.5px;margin-top:64px;padding-top:26px;border-top:1px solid var(--line)}
+footer a{color:#6b7a99;text-decoration:none}
+footer a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="mark">🧰</div>
+    <h1>GrabKit · <em>多站点工具</em></h1>
+    <p class="sub">
+      一个头像悬浮球，按当前网站自动显示可用功能。<br>
+      萌玩ACG 会员直链 · Discuz 附件直链 · 尚香书院签到与金币
+    </p>
+
+    <div class="chips">
+      <span class="chip">版本 <b>5.4.0</b></span>
+      <span class="chip">单文件</span>
+      <span class="chip">不上传数据</span>
+      <span class="chip">MIT</span>
+    </div>
+
+    <a class="btn btn-primary" href="GrabKit.user.js">⬇ 安装</a>
+    <a class="btn btn-ghost" href="https://www.tampermonkey.net/" target="_blank" rel="noopener">先装油猴</a>
+    <p class="hint">点击后 Tampermonkey 会弹出安装确认。<b>如果看到一堆代码</b>，说明还没装油猴扩展。</p>
+  </div>
+
+  <section>
+    <h2>支持的站点</h2>
+    <p class="sec-sub">其他网站不显示按钮，不干扰浏览。</p>
+
+    <div class="site">
+      <div class="ic">🎬</div>
+      <div>
+        <b>萌玩ACG</b>
+        <span>会员资源一键解析直链，跳过中转页</span>
+      </div>
+      <span class="tag">自动</span>
+    </div>
+
+    <div class="site">
+      <div class="ic">📖</div>
+      <div>
+        <b>搜书吧 / 任意 Discuz</b>
+        <span>页面上的附件一键转直链，支持批量</span>
+      </div>
+      <span class="tag">自动</span>
+    </div>
+
+    <div class="site">
+      <div class="ic">🏮</div>
+      <div>
+        <b>尚香书院</b>
+        <span>每日签到 + 推广注册，一天最多约 70 金币</span>
+      </div>
+      <span class="tag">自动</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>常见问题</h2>
+    <p class="sec-sub">装之前先看这几条。</p>
+
+    <details open>
+      <summary>点安装后显示的是一堆代码怎么办？</summary>
+      <p>说明没装油猴扩展。先点上面的「先装油猴」，装好再回来点安装。</p>
+    </details>
+
+    <details>
+      <summary>头像球不出现 / 不显示对应功能</summary>
+      <p>按 <code>Alt + Shift + D</code> 手动唤出。如果还是没反应，检查油猴面板里脚本是不是被禁用了。</p>
+    </details>
+
+    <details>
+      <summary>尚香书院的「推广注册」跑不了</summary>
+      <p>必须是<strong>游客态</strong>（未登录）才能跑，因为自我推广站点不计入。用法：开一个<strong>无痕窗口</strong>访问站点，或先点面板里的「退出登录」。</p>
+    </details>
+
+    <details>
+      <summary>怎么知道金币真的到账了</summary>
+      <p>跑完注册后，用你的账号打开 <code>home.php?mod=spacecp&amp;ac=credit&amp;op=log</code>，看有没有「注册推广 金钱+8 贡献+5」的记录。有就是到账了。</p>
+    </details>
+
+    <details>
+      <summary>为什么每天只能拿一次推广奖励</summary>
+      <p>站点按 IP 去重——同一个 IP 永久只算一次推广。想多跑几轮，每轮之间换一次 IP（手机开关飞行模式最方便）。</p>
+    </details>
+
+    <details>
+      <summary>会收集我的数据吗</summary>
+      <p>不会。脚本不读取账号密码，不发送任何统计信息，所有解析和链接生成都在你的浏览器里完成。偏好设置只存在本地 localStorage。</p>
+    </details>
+  </section>
+
+  <section>
+    <h2>免责说明</h2>
+    <p class="sec-sub">使用前请完整阅读。</p>
+    <div class="warnbox y">⚠ 本脚本仅供技术测试与学习交流使用，禁止用于任何商业用途或非法目的。</div>
+    <div class="warnbox r">⚠ 如本脚本或相关测试内容侵犯了任何一方的合法权益、违反了相关规定，请立即提出 Issue，我们会在收到通知后第一时间删除并停止使用。</div>
+    <p style="color:var(--dim);font-size:13px;margin-top:12px;line-height:1.8">
+      脚本产生的下载链接来自站点自身公开接口，仅用于验证「权限校验是否到位」这一技术问题。
+      下载文件的著作权归原作者与发布方所有，测试完成后请及时删除本地副本。
+    </p>
+  </section>
+
+  <section>
+    <h2>更新日志</h2>
+    <div class="log">
+      <div class="v">
+        <div class="t">v5.4.0</div>
+        <ul>
+          <li>新增强制更新检查（jsDelivr → GitHub Raw → 自建站，三源兜底）</li>
+          <li>更新弹窗可查看更新内容</li>
+        </ul>
+      </div>
+      <div class="v">
+        <div class="t">v5.3.0</div>
+        <ul>
+          <li>免责说明新增「仅测试使用」「违规即删」两条醒目声明</li>
+          <li>弹窗标题改为「免责说明」</li>
+        </ul>
+      </div>
+      <div class="v">
+        <div class="t">v5.2.0</div>
+        <ul>
+          <li>尚香书院面板新增「没有邮箱？用临时邮箱」入口</li>
+          <li>统计栏改为「今日注册 1/8」「今日预计 +8」</li>
+        </ul>
+      </div>
+      <div class="v">
+        <div class="t">v5.1.0</div>
+        <ul>
+          <li>启动动画改为只播一次</li>
+          <li>菜单精简为三项</li>
+        </ul>
+      </div>
+      <div class="v">
+        <div class="t">v5.0.0</div>
+        <ul>
+          <li>合并尚香书院金币模块（签到 + 推广注册）</li>
+          <li>主号 uid 改为自动识别当前登录账号</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    单文件用户脚本 · 不收集任何数据 · 可自行审计源码<br>
+    <a href="GrabKit.user.js">下载脚本</a> ｜
+    <a href="version.json">版本清单</a> ｜
+    <a href="https://github.com/2068162897/grabkit">GitHub 仓库</a>
+  </footer>
+</div>
+</body>
+</html>

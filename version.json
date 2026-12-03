@@ -1,0 +1,7 @@
+﻿{
+    "v":  "5.4.0",
+    "url":  "https://cdn.jsdelivr.net/gh/2068162897/grabkit@main/GrabKit.user.js",
+    "page":  "https://2068162897.github.io/grabkit/",
+    "note":  "更新内容：\n· 新增尚香书院金币模块（签到 + 推广注册）\n· 菜单精简为三项：附件直链 / 萌玩ACG / 尚香书院\n· 启动动画改为只播一次\n· 临时邮箱一键跳转\n\n点「立即更新」会自动覆盖安装，偏好设置不会丢。",
+    "date":  "2026-12-03"
+}

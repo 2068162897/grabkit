@@ -281,11 +281,16 @@ footer a:hover{color:var(--accent)}
     } catch (e) { return null; }
   }
 
-  /* 多源取最高版本，和脚本里的策略一致 */
+  /* 多源取最新：优先比 seq（单调递增），版本号重置也不受影响 */
   function cmp(a, b) {
     const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
     for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); }
     return 0;
+  }
+  function newer(a, b) {
+    if (!b) return true;
+    if (Number(a.seq) > 0 && Number(b.seq) > 0) return Number(a.seq) > Number(b.seq);
+    return cmp(a.v, b.v) > 0;
   }
 
   function toast(msg) {
@@ -306,7 +311,7 @@ footer a:hover{color:var(--accent)}
     await Promise.all(urls.map(async u => {
       const j = await jget(u);
       if (!j || !j.v) return;
-      if (!best || cmp(j.v, best.v) > 0) best = j;
+      if (newer(j, best)) best = j;
     }));
     return best;
   }

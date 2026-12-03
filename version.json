@@ -1,10 +1,10 @@
 {
-    "v":  "5.7.3",
-    "url":  "https://cdn.jsdelivr.net/gh/2068162897/grabkit@v5.7.3/GrabKit.user.js",
+    "v":  "5.7.4",
+    "url":  "https://cdn.jsdelivr.net/gh/2068162897/grabkit@v5.7.4/GrabKit.user.js",
     "page":  "https://2068162897.github.io/grabkit/",
     "note":  "更新内容：\n· 源码混淆保护，防止被二次修改\n· 构建水印，可溯源\n· 更新检查多源取最高版本\n\n点「立即更新」自动覆盖安装，偏好不会丢。",
     "date":  "2026-12-03",
-    "notice":  "修复内容：\n\n· 公告/更新弹窗现在三重可关闭：点按钮、点空白处、按 Esc\n· 按钮改成渐变样式\n\n如果之前卡住关不掉，装上新版就好了。",
-    "noticeId":  "20261203-close3",
+    "notice":  "测试",
+    "noticeId":  "20261203-123207",
     "forceBelow":  "5.6.0"
 }

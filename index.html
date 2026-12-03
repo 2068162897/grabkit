@@ -399,6 +399,20 @@ footer a:hover{color:var(--accent)}
     const info = await loadVersion();
     renderVersion(info);
     await loadChangelog(info && info.v);
+
+    /* GitHub Pages 构建有 1~2 分钟延迟：定时复查，一旦新版上线自动刷新页面内容 */
+    let cur = (info && info.v) || '';
+    setInterval(async () => {
+      const n = await loadVersion();
+      if (!n || !n.v || n.v === cur) return;
+      const isNewer = (Number(n.seq) || 0) > 0 &&
+                      (Number(n.seq) || 0) > (Number(info && info.seq) || 0);
+      if (!isNewer) return;
+      cur = n.v;
+      renderVersion(n);
+      await loadChangelog(n.v);
+      toast('已更新到 v' + n.v);
+    }, 45000);
   })();
 })();
 </script>

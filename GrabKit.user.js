@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GrabKit
 // @namespace    local.mplay82.selftest
-// @version      5.4.1
+// @version      5.4.2
 // @author       贾黛玉
 // @description  多站点工具：萌玩ACG 会员资源直链、搜书吧/Discuz 附件转直链、尚香书苑 每日签到与推广注册。头像球菜单切换。
 // @match        *://*/*
@@ -963,14 +963,16 @@
   /* ==================== 强制更新检查 ==================== */
   const UPDATE = {
     /* 多源：按顺序尝试，第一个拿到就用。GitHub 国内不稳，jsDelivr 优先，自建站兜底 */
+    /* @latest 解析到最新 tag，不像 @main 那样被 CDN 缓存卡住 */
     uris: [
+      'https://cdn.jsdelivr.net/gh/2068162897/grabkit@latest/version.json',
+      'https://2068162897.github.io/grabkit/version.json',
       'https://cdn.jsdelivr.net/gh/2068162897/grabkit@main/version.json',
-      'https://raw.githubusercontent.com/2068162897/grabkit/main/version.json',
       'https://sxsy33.com/dl/grabkit-version.json'
     ],
-    page: 'https://sxsy33.com/dl/install.html',
-    file: 'https://cdn.jsdelivr.net/gh/2068162897/grabkit@main/GrabKit.user.js',
-    ver: '5.4.1',
+    page: 'https://2068162897.github.io/grabkit/',
+    file: 'https://cdn.jsdelivr.net/gh/2068162897/grabkit@latest/GrabKit.user.js',
+    ver: '5.4.2',
     key: 'gk_update_defer'
   };
 

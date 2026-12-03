@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GrabKit
 // @namespace    local.mplay82.selftest
-// @version      5.4.2
+// @version      5.4.3
 // @author       贾黛玉
 // @description  多站点工具：萌玩ACG 会员资源直链、搜书吧/Discuz 附件转直链、尚香书苑 每日签到与推广注册。头像球菜单切换。
 // @match        *://*/*
@@ -972,7 +972,7 @@
     ],
     page: 'https://2068162897.github.io/grabkit/',
     file: 'https://cdn.jsdelivr.net/gh/2068162897/grabkit@latest/GrabKit.user.js',
-    ver: '5.4.2',
+    ver: '5.4.3',
     key: 'gk_update_defer'
   };
 
@@ -991,17 +991,18 @@
     try { def = sessionStorage.getItem(UPDATE.key) || ''; } catch (e) {}
     if (def === UPDATE.ver) return;                 // 本会话已选择暂缓
 
+    /* 所有源都查，取版本最高的那个 —— 免疫单个 CDN 的缓存滞后 */
     let info = null;
-    for (const u of UPDATE.uris) {
+    await Promise.all(UPDATE.uris.map(async u => {
       try {
         const r = await fetch(u + (u.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(), { cache: 'no-store' });
-        if (!r.ok) continue;
-        /* 有的 CDN 会给 JSON 加 UTF-8 BOM，直接 r.json() 会解析失败 → 手动去 BOM */
+        if (!r.ok) return;
         const raw = await r.text();
-        info = JSON.parse(raw.replace(/^[﻿​s]+/, ''));
-        if (info && info.v) break;
-      } catch (e) { info = null; /* 换下一个源 */ }
-    }
+        const j = JSON.parse(raw.replace(/^[﻿​s]+/, ''));   // 去 BOM
+        if (!j || !j.v) return;
+        if (!info || cmpVer(j.v, info.v) > 0) info = j;
+      } catch (e) {}
+    }));
     if (!info || !info.v) return;                   // 全部失败就放行，绝不卡死用户
     if (cmpVer(info.v, UPDATE.ver) <= 0) return;     // 已是最新
     forceUpdateModal(info);

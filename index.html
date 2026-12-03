@@ -289,7 +289,10 @@ footer a:hover{color:var(--accent)}
   }
   function newer(a, b) {
     if (!b) return true;
-    if (Number(a.seq) > 0 && Number(b.seq) > 0) return Number(a.seq) > Number(b.seq);
+    /* 缺 seq 视为 0：老格式（没 seq）永远比新格式旧，不会被误选 */
+    const sa = Number(a.seq) || 0;
+    const sb = Number(b.seq) || 0;
+    if (sa !== sb) return sa > sb;
     return cmp(a.v, b.v) > 0;
   }
 

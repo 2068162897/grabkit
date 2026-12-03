@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GrabKit
 // @namespace    local.mplay82.selftest
-// @version      5.4.0
+// @version      5.4.1
 // @author       贾黛玉
 // @description  多站点工具：萌玩ACG 会员资源直链、搜书吧/Discuz 附件转直链、尚香书苑 每日签到与推广注册。头像球菜单切换。
 // @match        *://*/*
@@ -970,7 +970,7 @@
     ],
     page: 'https://sxsy33.com/dl/install.html',
     file: 'https://cdn.jsdelivr.net/gh/2068162897/grabkit@main/GrabKit.user.js',
-    ver: '5.4.0',
+    ver: '5.4.1',
     key: 'gk_update_defer'
   };
 
@@ -994,9 +994,11 @@
       try {
         const r = await fetch(u + (u.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(), { cache: 'no-store' });
         if (!r.ok) continue;
-        info = await r.json();
+        /* 有的 CDN 会给 JSON 加 UTF-8 BOM，直接 r.json() 会解析失败 → 手动去 BOM */
+        const raw = await r.text();
+        info = JSON.parse(raw.replace(/^[﻿​s]+/, ''));
         if (info && info.v) break;
-      } catch (e) { /* 换下一个源 */ }
+      } catch (e) { info = null; /* 换下一个源 */ }
     }
     if (!info || !info.v) return;                   // 全部失败就放行，绝不卡死用户
     if (cmpVer(info.v, UPDATE.ver) <= 0) return;     // 已是最新

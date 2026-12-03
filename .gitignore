@@ -1,0 +1,3 @@
+# 未混淆源码，绝不发布
+*.debug.user.js
+private/

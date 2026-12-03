@@ -1,11 +1,11 @@
 {
-    "v":  "5.8.1",
-    "url":  "https://cdn.jsdelivr.net/gh/2068162897/grabkit@v5.8.1/GrabKit.user.js",
+    "v":  "5.8.2",
+    "url":  "https://cdn.jsdelivr.net/gh/2068162897/grabkit@v5.8.2/GrabKit.user.js",
     "page":  "https://2068162897.github.io/grabkit/",
     "note":  "更新内容：\n· 源码混淆保护，防止被二次修改\n· 构建水印，可溯源\n· 更新检查多源取最高版本\n\n点「立即更新」自动覆盖安装，偏好不会丢。",
     "date":  "2026-12-03",
-    "notice":  "再次测试",
-    "noticeId":  "20261203-123950",
+    "notice":  "你好是江湖",
+    "noticeId":  "20261203-124032",
     "forceBelow":  "0.0.0",
     "forceAll":  true
 }

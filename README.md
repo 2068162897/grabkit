@@ -16,7 +16,7 @@
 
 ### 方式一：一键安装（推荐）
 
-打开 <https://YOUR_GITHUB.github.io/grabkit/>，点「安装」。
+打开 <https://2068162897.github.io/grabkit/>，点「安装」。
 
 ### 方式二：直接点脚本链接
 

@@ -1,6 +1,6 @@
 # GrabKit
 
-多站点工具的用户脚本。头像悬浮球 + 玻璃拟态菜单，按当前网站自动显示可用功能。
+多站点工具的用户脚本。按当前网站自动显示可用功能。
 
 ## 支持的站点
 
@@ -20,7 +20,7 @@
 
 ### 方式二：直接点脚本链接
 
-<https://cdn.jsdelivr.net/gh/YOUR_GITHUB/grabkit@main/GrabKit.user.js>
+<https://cdn.jsdelivr.net/gh/2068162897/grabkit@main/GrabKit.user.js>
 
 浏览器会唤起 Tampermonkey 的安装页，确认后即可。
 
